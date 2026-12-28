@@ -1,0 +1,1701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: Apache-2.0\nCopyright (c) 2026 Kipp Software\nGenerated from stream3 by scripts/community/generate.ts. Do not edit.",
+  "type": "object",
+  "properties": {
+    "tracking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "twitch",
+          "youtube",
+          "kick"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "providers": {
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "allOf": [
+                      {
+                        "pattern": "^\\S{1,100}$"
+                      }
+                    ]
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 100
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "allOf": [
+                      {
+                        "pattern": "^\\S{1,100}$"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 2000
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "broadcaster",
+                      "moderator",
+                      "subscriber",
+                      "everyone"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "twitch",
+                      "kick"
+                    ]
+                  },
+                  "channelId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "userId",
+                  "messageId",
+                  "name",
+                  "text",
+                  "platform"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "allOf": [
+                      {
+                        "pattern": "^\\S{1,100}$"
+                      }
+                    ]
+                  },
+                  "messageId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 100
+                  },
+                  "username": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "allOf": [
+                      {
+                        "pattern": "^\\S{1,100}$"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 2000
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "broadcaster",
+                      "moderator",
+                      "subscriber",
+                      "everyone"
+                    ]
+                  },
+                  "color": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "youtube"
+                    ]
+                  },
+                  "channelId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "broadcastId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "userId",
+                  "messageId",
+                  "name",
+                  "text",
+                  "platform",
+                  "channelId"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 200
+        },
+        "twitchRewards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 500
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 500
+              },
+              "cost": {
+                "type": "integer",
+                "maximum": 9007199254740991,
+                "exclusiveMinimum": 0
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "paused": {
+                "type": "boolean"
+              },
+              "manageable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "cost"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "definition": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 100
+          },
+          "initialBalance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "balances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "twitch",
+                    "youtube",
+                    "kick"
+                  ]
+                },
+                "userId": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "allOf": [
+                    {
+                      "pattern": "^\\S{1,100}$"
+                    }
+                  ]
+                },
+                "points": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "platform",
+                "userId",
+                "points"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "definition",
+          "initialBalance"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 16
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2000
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "text",
+          "author"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "now": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8640000000000000
+    },
+    "onAir": {
+      "type": "boolean"
+    },
+    "accounts": {
+      "type": "object",
+      "properties": {
+        "twitch": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,63}$"
+        },
+        "kick": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,63}$"
+        },
+        "youtube": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "obs"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 100,
+                "allOf": [
+                  {
+                    "pattern": "^[^$]"
+                  }
+                ]
+              },
+              "scenes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "uniqueItems": true,
+                "maxItems": 512
+              }
+            },
+            "required": [
+              "provider",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "discord",
+                  "audio"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 100,
+                "allOf": [
+                  {
+                    "pattern": "^[^$]"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "provider",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "maxItems": 255
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "streamDeckControls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 100,
+            "allOf": [
+              {
+                "pattern": "^[^$]"
+              }
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "id",
+          "actions"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32
+    },
+    "secretKeys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "observeEvents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 100
+      },
+      "uniqueItems": true,
+      "maxItems": 12
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 6500
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,59}$"
+          },
+          "value": {}
+        },
+        "required": [
+          "scope",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "twitch",
+                    "youtube",
+                    "kick"
+                  ]
+                },
+                "userId": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "allOf": [
+                    {
+                      "pattern": "^\\S{1,100}$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "platform",
+                "userId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "name",
+          "members"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "value": {}
+        },
+        "required": [
+          "collection",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 64
+    },
+    "approvedPermissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "chat": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "allOf": [
+                              {
+                                "pattern": "^\\S{1,100}$"
+                              }
+                            ]
+                          },
+                          "messageId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 200
+                          },
+                          "name": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 100
+                          },
+                          "username": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "allOf": [
+                              {
+                                "pattern": "^\\S{1,100}$"
+                              }
+                            ]
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 2000
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "broadcaster",
+                              "moderator",
+                              "subscriber",
+                              "everyone"
+                            ]
+                          },
+                          "color": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": [
+                              "twitch",
+                              "kick"
+                            ]
+                          },
+                          "channelId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "messageId",
+                          "name",
+                          "text",
+                          "platform"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "userId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "allOf": [
+                              {
+                                "pattern": "^\\S{1,100}$"
+                              }
+                            ]
+                          },
+                          "messageId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 200
+                          },
+                          "name": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 100
+                          },
+                          "username": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "allOf": [
+                              {
+                                "pattern": "^\\S{1,100}$"
+                              }
+                            ]
+                          },
+                          "text": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 2000
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "broadcaster",
+                              "moderator",
+                              "subscriber",
+                              "everyone"
+                            ]
+                          },
+                          "color": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": [
+                              "youtube"
+                            ]
+                          },
+                          "channelId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 200
+                          },
+                          "broadcastId": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "messageId",
+                          "name",
+                          "text",
+                          "platform",
+                          "channelId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "chat"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "control": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "confirmed": {
+                    "type": "boolean"
+                  },
+                  "fields": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "control"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 100
+                    }
+                  },
+                  "fields": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "sample"
+                    ]
+                  },
+                  "fields": {
+                    "type": "object"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "exact"
+                    ]
+                  },
+                  "fields": {
+                    "type": "object"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "userId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event",
+                  "mode",
+                  "fields"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "presence": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "twitch"
+                    ]
+                  },
+                  "streamId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "userIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "allOf": [
+                        {
+                          "pattern": "^\\S{1,100}$"
+                        }
+                      ]
+                    },
+                    "maxItems": 100000,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "platform",
+                  "streamId",
+                  "userIds"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "kick",
+                      "youtube"
+                    ]
+                  },
+                  "streamId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "platform",
+                  "streamId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "twitch",
+                      "youtube",
+                      "kick"
+                    ]
+                  },
+                  "streamId": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "ended": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "platform",
+                  "streamId",
+                  "ended"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "restart": {
+            "type": "boolean"
+          },
+          "providers": {
+            "type": "object",
+            "properties": {
+              "messages": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "messageId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 200
+                        },
+                        "name": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 100
+                        },
+                        "username": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 2000
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "broadcaster",
+                            "moderator",
+                            "subscriber",
+                            "everyone"
+                          ]
+                        },
+                        "color": {
+                          "type": "string"
+                        },
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "twitch",
+                            "kick"
+                          ]
+                        },
+                        "channelId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "messageId",
+                        "name",
+                        "text",
+                        "platform"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "userId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "messageId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 200
+                        },
+                        "name": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 100
+                        },
+                        "username": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 2000
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "broadcaster",
+                            "moderator",
+                            "subscriber",
+                            "everyone"
+                          ]
+                        },
+                        "color": {
+                          "type": "string"
+                        },
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "youtube"
+                          ]
+                        },
+                        "channelId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 200
+                        },
+                        "broadcastId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "userId",
+                        "messageId",
+                        "name",
+                        "text",
+                        "platform",
+                        "channelId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "maxItems": 200
+              },
+              "twitchRewards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "maxLength": 500
+                    },
+                    "title": {
+                      "type": "string",
+                      "pattern": "\\S",
+                      "maxLength": 500
+                    },
+                    "cost": {
+                      "type": "integer",
+                      "maximum": 9007199254740991,
+                      "exclusiveMinimum": 0
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "paused": {
+                      "type": "boolean"
+                    },
+                    "manageable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "cost"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "advance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "doubles": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "step": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      ]
+                    },
+                    "reject": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "step",
+                    "reject"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "step": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": {}
+                        }
+                      ]
+                    },
+                    "reject": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "result": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "maxItems": 256
+          },
+          "expect": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "completed",
+                      "cancelled",
+                      "interrupted"
+                    ]
+                  },
+                  "action": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(0|[1-9][0-9]*)$": {
+                        "type": "object"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  },
+                  "variables": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "type": "string",
+                              "pattern": "\\S",
+                              "maxLength": 6500
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,59}$"
+                            },
+                            "value": {}
+                          },
+                          "required": [
+                            "scope",
+                            "key",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "type": "string",
+                              "pattern": "\\S",
+                              "maxLength": 6500
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,59}$"
+                            },
+                            "absent": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "scope",
+                            "key",
+                            "absent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  },
+                  "collections": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "collection": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "value": {},
+                            "revision": {
+                              "type": "integer",
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
+                            }
+                          },
+                          "required": [
+                            "collection",
+                            "key",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "collection": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "absent": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "collection",
+                            "key",
+                            "absent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "twitch",
+                            "youtube",
+                            "kick"
+                          ]
+                        },
+                        "userId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "definition": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 100
+                        },
+                        "points": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "platform",
+                        "userId",
+                        "definition",
+                        "points"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "failed"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "command-prefix",
+                      "unexpected-call",
+                      "provider-rejected",
+                      "execution"
+                    ]
+                  },
+                  "action": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "outputs": {
+                    "type": "object",
+                    "patternProperties": {
+                      "^(0|[1-9][0-9]*)$": {
+                        "type": "object"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  },
+                  "variables": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "type": "string",
+                              "pattern": "\\S",
+                              "maxLength": 6500
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,59}$"
+                            },
+                            "value": {}
+                          },
+                          "required": [
+                            "scope",
+                            "key",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "scope": {
+                              "type": "string",
+                              "pattern": "\\S",
+                              "maxLength": 6500
+                            },
+                            "key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,59}$"
+                            },
+                            "absent": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "scope",
+                            "key",
+                            "absent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  },
+                  "collections": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "collection": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "value": {},
+                            "revision": {
+                              "type": "integer",
+                              "maximum": 9007199254740991,
+                              "exclusiveMinimum": 0
+                            }
+                          },
+                          "required": [
+                            "collection",
+                            "key",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "collection": {
+                              "type": "string"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "absent": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "collection",
+                            "key",
+                            "absent"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "twitch",
+                            "youtube",
+                            "kick"
+                          ]
+                        },
+                        "userId": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "allOf": [
+                            {
+                              "pattern": "^\\S{1,100}$"
+                            }
+                          ]
+                        },
+                        "definition": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 100
+                        },
+                        "points": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "platform",
+                        "userId",
+                        "definition",
+                        "points"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 128
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "cases"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

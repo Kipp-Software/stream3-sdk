@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/dist/**",
+    "artifacts/**",
+    "pnpm-lock.yaml",
+    "packages/plugin/generated/**",
+    "packages/plugin-tools/generated/**",
+    "packages/sdk/src/contracts/**"
+  ]
+}

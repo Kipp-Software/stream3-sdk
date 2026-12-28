@@ -1,0 +1,9 @@
+{
+  "tests": [
+    {
+      "action": "reading",
+      "arguments": { "celsius": 20 },
+      "expect": { "type": "continue", "output": { "celsius": 20, "fahrenheit": 68 } }
+    }
+  ]
+}

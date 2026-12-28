@@ -1,0 +1,28 @@
+{
+  "tests": [
+    {
+      "action": "convert",
+      "arguments": {
+        "celsius": 0
+      },
+      "expect": {
+        "type": "continue",
+        "output": {
+          "fahrenheit": 32
+        }
+      }
+    },
+    {
+      "action": "convert",
+      "arguments": {
+        "celsius": 100
+      },
+      "expect": {
+        "type": "continue",
+        "output": {
+          "fahrenheit": 212
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "name": "@stream3/plugin",
+  "version": "0.0.1-beta3",
+  "description": "TypeScript SDK for building stream3 plugins with typed actions, event triggers, overlays, settings, JSON schemas and examples.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./guest": {
+      "types": "./dist/guest.d.ts",
+      "import": "./dist/guest.js"
+    },
+    "./schema": "./generated/stream3.app.schema.json",
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./viewers": {
+      "types": "./dist/viewers.d.ts",
+      "import": "./dist/viewers.js"
+    },
+    "./audience": {
+      "types": "./dist/audience.d.ts",
+      "import": "./dist/audience.js"
+    },
+    "./economy": {
+      "types": "./dist/economy.d.ts",
+      "import": "./dist/economy.js"
+    },
+    "./games": {
+      "types": "./dist/games.d.ts",
+      "import": "./dist/games.js"
+    },
+    "./queues": {
+      "types": "./dist/queues.d.ts",
+      "import": "./dist/queues.js"
+    },
+    "./scheduling": {
+      "types": "./dist/scheduling.d.ts",
+      "import": "./dist/scheduling.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./media": {
+      "types": "./dist/media.d.ts",
+      "import": "./dist/media.js"
+    },
+    "./panels": {
+      "types": "./dist/panels.d.ts",
+      "import": "./dist/panels.js"
+    },
+    "./moderation": {
+      "types": "./dist/moderation.d.ts",
+      "import": "./dist/moderation.js"
+    },
+    "./resources": {
+      "types": "./dist/resources.d.ts",
+      "import": "./dist/resources.js"
+    },
+    "./sync": {
+      "types": "./dist/sync.d.ts",
+      "import": "./dist/sync.js"
+    },
+    "./integrations": {
+      "types": "./dist/integrations.d.ts",
+      "import": "./dist/integrations.js"
+    },
+    "./import": {
+      "types": "./dist/import.d.ts",
+      "import": "./dist/import.js"
+    },
+    "./overlays": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./actions": {
+      "types": "./dist/actions.d.ts",
+      "import": "./dist/actions.js"
+    },
+    "./settings": {
+      "types": "./dist/settings.d.ts",
+      "import": "./dist/settings.js"
+    },
+    "./storage": {
+      "types": "./dist/storage.d.ts",
+      "import": "./dist/storage.js"
+    },
+    "./providers": {
+      "types": "./dist/providers.d.ts",
+      "import": "./dist/providers.js"
+    },
+    "./permissions": {
+      "types": "./dist/permissions.d.ts",
+      "import": "./dist/permissions.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "import": "./dist/events.js"
+    },
+    "./assets": {
+      "types": "./dist/assets.d.ts",
+      "import": "./dist/assets.js"
+    },
+    "./live-schema": "./generated/stream3.live.schema.json",
+    "./loyalty": {
+      "types": "./dist/loyalty.d.ts",
+      "import": "./dist/loyalty.js"
+    },
+    "./action-bridge": {
+      "types": "./dist/action-bridge.d.ts",
+      "import": "./dist/action-bridge.js"
+    },
+    "./contracts": {
+      "types": "./generated/compiler.d.mts"
+    },
+    "./isolated-contract": {
+      "types": "./generated/isolated-contract.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "generated/*.d.mts",
+    "generated/*.d.ts",
+    "generated/*.schema.json",
+    "examples",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "keywords": [
+    "stream3",
+    "plugin",
+    "overlay",
+    "automation",
+    "obs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kipp-Software/stream3-sdk.git",
+    "directory": "packages/plugin"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.ts plugin",
+    "prepack": "node ../../scripts/build.ts plugin"
+  }
+}

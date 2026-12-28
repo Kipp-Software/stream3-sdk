@@ -1,0 +1,32 @@
+{
+  "tests": [
+    {
+      "action": "status",
+      "calls": [
+        {
+          "method": "operations.invoke",
+          "input": {
+            "operation": "core.community-request",
+            "input": {
+              "appId": "example.integration",
+              "requestId": "status",
+              "parameters": {}
+            }
+          },
+          "result": {
+            "status": 200,
+            "fields": {
+              "title": "Online"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "type": "continue",
+        "output": {
+          "title": "Online"
+        }
+      }
+    }
+  ]
+}

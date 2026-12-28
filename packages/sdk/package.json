@@ -1,0 +1,82 @@
+{
+  "name": "@stream3/sdk",
+  "version": "0.0.1-beta3",
+  "description": "Node.js client for the stream3 Developer API. Run actions, manage variables, subscribe to events and connect companion apps.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./udp": {
+      "types": "./dist/udp.d.ts",
+      "import": "./dist/udp.js"
+    },
+    "./companion": {
+      "types": "./dist/companion.d.ts",
+      "import": "./dist/companion.js"
+    },
+    "./devices": {
+      "types": "./dist/devices.d.ts",
+      "import": "./dist/devices.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./actions": {
+      "types": "./dist/actions.d.ts",
+      "import": "./dist/actions.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "import": "./dist/events.js"
+    },
+    "./operations": {
+      "types": "./dist/operations.d.ts",
+      "import": "./dist/operations.js"
+    },
+    "./variables": {
+      "types": "./dist/variables.d.ts",
+      "import": "./dist/variables.js"
+    },
+    "./transports": {
+      "types": "./dist/transports.d.ts",
+      "import": "./dist/transports.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "examples",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "keywords": [
+    "stream3",
+    "automation",
+    "obs",
+    "typescript",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kipp-Software/stream3-sdk.git",
+    "directory": "packages/sdk"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.ts sdk",
+    "prepack": "node ../../scripts/build.ts sdk"
+  }
+}

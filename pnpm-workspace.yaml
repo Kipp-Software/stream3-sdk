@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+minimumReleaseAgeExclude:
+  - "@types/node@26.6.11"
+allowBuilds:
+  esbuild: false

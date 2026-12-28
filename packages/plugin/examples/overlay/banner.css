@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  font: 24px system-ui;
+}
+article {
+  background: #151b22;
+  padding: 20px;
+  border-radius: 8px;
+}
+button {
+  color: #5eead4;
+  background: transparent;
+  padding: 4px;
+  border: none;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button[aria-pressed="true"] {
+  color: #fbbf76;
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
