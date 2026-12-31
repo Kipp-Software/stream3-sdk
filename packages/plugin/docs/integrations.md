@@ -72,6 +72,25 @@ Import triggers from `@stream3/plugin`.
 - For `youtube.broadcasts.removed` require `ctx.trigger.fields.reason === "observed-removed"` to exclude inventory evictions.
 - For `joystickTV.tipItem` match ID or exact title. Count received `amount`. Require `has_viewer_id` for viewer variables, `has_previous` for deltas. Reconnects and stream changes reset baselines. Check state after unconfirmed `joystickUnmute`.
 
+### Choose a production event source
+
+`event("obs:obs.scene")` follows the built-in engine. To let each installer [choose a production target](actions.md#choose-a-production-target), declare an OBS connection setting named `studio` and use `event("obs:obs.scene", { obsConnectionId: "$studio" })`. In a workflow trigger with `type: "obs"`, use `connectionId: "$studio"`. To follow one fixed OBS Studio connection, pass its UUID as `obsConnectionId` instead. A UUID belongs to one installation. Removing and re-adding the same server creates a new ID.
+
+```js
+import { event } from "@stream3/plugin";
+
+const obsConnectionId = "84e06d05-89aa-4fb1-b79b-015b21db2378";
+const sceneChanged = event("obs:obs.scene", { obsConnectionId });
+const scenesListed = event("obs:obs.protocol", {
+  obsConnectionId,
+  obsEventName: "SceneListChanged",
+});
+```
+
+You can reuse a target object across triggers. The first argument to `event` selects the route. The helper reads only `obsConnectionId` for OBS events and also reads `obsEventName` for protocol events.
+
+Read `ctx.event.obs_connection_id` to identify the source. The trigger and each operation choose their targets independently. Protocol triggers require a supported event name. Vendor and custom OBS WebSocket events are unavailable.
+
 ## Connect scene changes to chat
 
 Require text setting `channel`. Keep credentials in Connections.

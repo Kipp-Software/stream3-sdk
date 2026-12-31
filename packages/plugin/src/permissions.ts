@@ -11,6 +11,7 @@ import type {
   DeveloperConnectionOperationId,
 } from "../generated/guest.js";
 import type { GuestContext, ImmutableGuestValue } from "./guest.js";
+import type { SettingMap } from "./settings.js";
 type Step = Extract<CommunityActionSource["steps"][number], { type: "script" }>;
 export type OperationId = keyof DeveloperOperationInputs;
 export type OperationGrant = Step["capabilities"]["operations"][number];
@@ -37,14 +38,34 @@ type ViewerGrant<Id extends OperationId> = Id extends "core.viewer-batch"
           };
     }
   : {};
-type ScopedPermission<Id extends OperationId> = { readonly id: Id } & Limits<Id> &
+type ObsOperation = Extract<DeveloperConnectionOperationId, `obs.${string}` | `obs-read.${string}`>;
+type ObsAlias<P> = P extends { settings: infer S }
+  ? {
+      [K in keyof SettingMap<S>]: SettingMap<S>[K] extends { type: "connection"; provider: "obs" }
+        ? `$${K & string}`
+        : never;
+    }[keyof SettingMap<S>]
+  : never;
+// Preserve completion for installer bindings while accepting computed target IDs.
+type ObsTarget<P> = "native" | ObsAlias<P> | (string & {});
+type ScopedPermission<Id extends OperationId, P> = { readonly id: Id } & Limits<Id> &
   ViewerGrant<Id> &
   (Id extends DeveloperConnectionOperationId
-    ? { readonly connectionId: string }
+    ? { readonly connectionId: Id extends ObsOperation ? ObsTarget<P> : string }
     : { readonly connectionId?: never });
-export type Permission =
+export type Permission<P = undefined> =
   | Exclude<OperationId, DeveloperConnectionOperationId | keyof RequiredPluginGrantInputs>
-  | { [Id in OperationId]: ScopedPermission<Id> }[OperationId];
+  | { [Id in OperationId]: ScopedPermission<Id, P> }[OperationId];
+
+// Check references after literal inference. Live validates concrete IDs at installation.
+type ObsBinding<G> = G extends { id: ObsOperation; connectionId: infer C }
+  ? Extract<C, `$${string}`>
+  : never;
+export type ValidConnections<P, O> = O extends { permissions: readonly (infer G)[] }
+  ? ObsBinding<G> extends ObsAlias<P>
+    ? unknown
+    : { permissions: "Bind OBS operations to an OBS connection setting" }
+  : unknown;
 export type Allowed<P> = P extends OperationId
   ? P
   : P extends { id: infer Id extends OperationId }

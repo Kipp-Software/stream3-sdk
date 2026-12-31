@@ -19,6 +19,7 @@ import type {
 } from "./events.js";
 import type {
   Permission,
+  ValidConnections,
   VariableGrant,
   GrantedVariables,
   AuthorizedOperations,
@@ -147,7 +148,7 @@ export type ActionOptions<P extends PluginDefinition | undefined = undefined> =
     onContinue?: ImmutableGuestValue<NativeContinuation>;
     arguments?: ActionArguments | "dynamic";
     inputFields?: InputFields;
-    permissions?: readonly Permission[];
+    permissions?: readonly Permission<P>[];
     variables?: readonly VariableGrant[];
     settings?: boolean | "lazy";
     audience?: AudienceAccess<P>;
@@ -274,6 +275,7 @@ function actionBuilder<P extends PluginDefinition>(owner: P) {
       ExactArguments<NoInfer<O>> &
       ExactCollections<P, NoInfer<O>> &
       ValidAccess<P, NoInfer<O>> &
+      ValidConnections<P, NoInfer<O>> &
       SourceValidation<NoInfer<O>> &
       ManualInputs<NoInfer<O>> &
       NoInfer<CheckedReferences<O, R>>,

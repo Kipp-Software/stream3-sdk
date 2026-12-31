@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.1-beta4
+
+### Upgrading from beta3
+
+- Recreate production grants for the [built-in engine or a named OBS Studio connection](docs/controls.md#choose-a-production-target). Pass `native` or the granted UUID on each operation.
+- `obs.stream-state` now returns only `acknowledged`. Read `obs-read.status` separately for output state. `obs.media` accepts `play`, `pause`, `stop` and `restart`.
+- Match [production events](docs/events.md#watch-integration-and-obs-connections) by connection ID. The optional `engine_protocol_version` replaces the previous WebSocket metadata. Scene lists, scene item visibility and input mute events include the corresponding UUIDs. Remove subscriptions to `obs:obs.vendor` and filters for retired protocol events such as `VendorEvent` and `CustomEvent`.
+
 ## 0.0.1-beta3
 
 The SDK and examples now use the [Apache License 2.0](LICENSE). Existing `@stream3/sdk` and `@stream3/sdk/udp` imports still work. Install `@stream3/plugin` and `@stream3/plugin-tools` separately to author plugins.

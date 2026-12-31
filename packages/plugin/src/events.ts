@@ -12,27 +12,43 @@ import type {
 export type { PluginEventFields };
 export type EventName = keyof PluginEventFields;
 type Protocol = "obs:obs.protocol";
-type ProtocolOptions = Required<Pick<PluginEventTrigger, "obsEventName">> &
-  Pick<PluginEventTrigger, "obsConnectionId">;
+type ObsTarget = Pick<PluginEventTrigger, "obsConnectionId">;
+type ProtocolOptions = Required<Pick<PluginEventTrigger, "obsEventName">> & ObsTarget;
 export type ProviderEvent<E extends EventName> = E extends `${infer Source}:${infer Event}`
   ? {
       readonly type: "event";
       readonly source: Source extends "*" ? "" : Source;
       readonly event: Event;
-    } & (E extends Protocol ? Readonly<ProtocolOptions> : {})
+    } & (E extends Protocol
+      ? Readonly<ProtocolOptions>
+      : Source extends "obs"
+        ? Readonly<ObsTarget>
+        : {})
   : never;
-/** Catalog wildcards are spelled "*" in event names and use Live's unfiltered source. */
+/** Catalog wildcards use "*". OBS events follow the built-in engine unless given a connection UUID or setting reference. */
 export function event<const E extends EventName>(
   name: E,
-  ...options: E extends Protocol ? [options: ProtocolOptions] : []
+  ...options: E extends Protocol
+    ? [options: ProtocolOptions]
+    : E extends `obs:${string}`
+      ? [options?: ObsTarget]
+      : []
 ): ProviderEvent<E> {
   const separator = name.indexOf(":");
   const source = name.slice(0, separator);
+  // A shared options object can itself be a trigger. Only the selected catalog
+  // event determines the source, the route and the shape of the handler input.
+  const selectors = options[0];
   return {
     type: "event",
     source: source === "*" ? "" : source,
     event: name.slice(separator + 1),
-    ...options[0],
+    ...(source === "obs" && selectors?.obsConnectionId !== undefined
+      ? { obsConnectionId: selectors.obsConnectionId }
+      : {}),
+    ...(name === "obs:obs.protocol" && selectors && "obsEventName" in selectors
+      ? { obsEventName: selectors.obsEventName }
+      : {}),
   } as ProviderEvent<E>;
 }
 type NamedEvent = NonNullable<PluginEventTrigger["customEvent"]>;
@@ -194,25 +210,23 @@ export type TriggerContext<T, P = {}, I = {}> = T extends {
         ? Routed<"manual", "manual", string, "manual", OwnerFields<P, I>>
         : T extends { type: "obs"; event: infer E extends keyof PluginObsEvents }
           ? EventRoute<"obs", PluginObsEvents[E], CatalogFields<`obs:${PluginObsEvents[E]}`>>
-          : T extends { type: "obs-vendor" }
-            ? EventRoute<"obs", "obs.vendor", CatalogFields<"obs:obs.vendor">>
-            : T extends { type: "value" }
-              ? EventRoute<string, "automation.value", CatalogFields<"automation:automation.value">>
-              : T extends {
-                    source: "core";
-                    event: "custom";
-                    customEvent: infer C extends NamedEvent;
-                  }
-                ? EventRoute<"core", "custom", NamedEventFields<C>>
-                : T extends Pick<PluginEventTrigger, "source" | "event">
-                  ? EventRoute<
-                      T["source"] extends "" ? string : T["source"],
-                      T["event"],
-                      PluginEventKey<T> extends infer K extends EventName
-                        ? ImmutableGuestValue<PluginEventFields[K]>
-                        : DynamicFields
-                    >
-                  : never;
+          : T extends { type: "value" }
+            ? EventRoute<string, "automation.value", CatalogFields<"automation:automation.value">>
+            : T extends {
+                  source: "core";
+                  event: "custom";
+                  customEvent: infer C extends NamedEvent;
+                }
+              ? EventRoute<"core", "custom", NamedEventFields<C>>
+              : T extends Pick<PluginEventTrigger, "source" | "event">
+                ? EventRoute<
+                    T["source"] extends "" ? string : T["source"],
+                    T["event"],
+                    PluginEventKey<T> extends infer K extends EventName
+                      ? ImmutableGuestValue<PluginEventFields[K]>
+                      : DynamicFields
+                  >
+                : never;
 // A catalog event may combine named fields with an open dictionary. Keep that
 // intersection intact unless distinct trigger payloads actually need merging.
 type IsUnion<T, All = T> = T extends unknown ? ([All] extends [T] ? false : true) : never;

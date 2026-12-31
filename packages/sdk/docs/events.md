@@ -23,7 +23,9 @@ Apply `streams` from `await client.events.watchStreams()` before consuming `chan
 
 ## Watch integration and OBS connections
 
-`await client.connections.watch()` combines snapshot and all granted automation changes. Grant both directions per connection. Filter lifecycle changes and refresh on changes or gaps.
+In **Developer API → Automation event access**, grant `obs:obs.connected` and `obs:obs.disconnected` for each [production target](controls.md#choose-a-production-target) you monitor. These events report the control connection. Grant `obs:obs.stream` separately to observe stream changes.
+
+`await client.connections.watch()` combines a snapshot with all granted automation changes. Match rows with `provider === "obs"` by `id`. On OBS events, use `event.data.resource.connectionId` to distinguish `native` from a named OBS Studio UUID. Refresh the snapshot on connection changes or gaps.
 
 ## Follow paired feeds
 

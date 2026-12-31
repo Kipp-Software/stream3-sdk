@@ -1493,10 +1493,7 @@ export type DeveloperOperationInputs = {
   "obs.input-file": { name: string; scene?: string | undefined; path: string };
   "obs.input-text": { name: string; scene?: string | undefined; text: string };
   "obs.input-url": { name: string; scene?: string | undefined; url: string };
-  "obs.media": {
-    name: string;
-    action: "play" | "pause" | "stop" | "restart" | "next" | "previous";
-  };
+  "obs.media": { name: string; action: "play" | "pause" | "stop" | "restart" };
   "obs.mute": {
     name: string;
     value: boolean | "toggle";
@@ -3725,13 +3722,7 @@ export type DeveloperOperationOutputs = {
   "obs.scene": { acknowledged: boolean };
   "obs.screenshot": { acknowledged: boolean; screenshot_file: string };
   "obs.source": { acknowledged: boolean; changed: boolean; visible: boolean };
-  "obs.stream-state": {
-    confirmed: boolean;
-    streaming: boolean;
-    reconnecting: boolean;
-    changed: boolean;
-    acknowledged: boolean;
-  };
+  "obs.stream-state": { acknowledged: boolean };
   "obs.studio-mode": { confirmed: boolean };
   "obs.transform": { confirmed: boolean };
   "obs.volume": Record<string, never>;

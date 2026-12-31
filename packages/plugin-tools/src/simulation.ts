@@ -7,6 +7,7 @@ import {
   compileCommunityAppArchive,
   cronWindow,
   migrateCommunitySettings,
+  resolveCommunityBindings,
   routeFixture,
   validateCommunitySetting,
   type CompiledCommunityApp,
@@ -23,10 +24,19 @@ type State = {
   schemaVersion: number;
   values: Values;
   references: Record<string, string>;
-  active: boolean;
+  active?: CompiledCommunityApp;
 };
 type Timing = { last?: number; messages: number; finished?: boolean };
 type TimerContext = { live?: boolean; messages?: number; stored?: Record<string, JsonValue> };
+
+function bindRoutes(app: CompiledCommunityApp, values: Values) {
+  const { automations } = app;
+  if (!automations) return app;
+  const definitions = automations.definitions.map((action) =>
+    resolveCommunityBindings(action, app.manifest.settings ?? [], values),
+  );
+  return { ...app, automations: { ...automations, definitions } };
+}
 
 /**
  * One in-memory profile for checking archive review, setup and routing.
@@ -64,13 +74,13 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
     const current = installed();
     if (!current.active) throw Error("Activate the installed actions first.");
     if (missing(current).length) throw Error("Finish setup first.");
-    return current;
+    return current.active;
   };
   const status = () => {
     const current = installed();
     return {
       revision,
-      active: current.active,
+      active: !!current.active,
       version: current.app.manifest.metadata.version,
       values: { ...current.values },
       secrets: Object.keys(current.references),
@@ -93,7 +103,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
     };
   };
   function advance(milliseconds: number, { live, messages = 0, stored = {} }: TimerContext = {}) {
-    const current = active();
+    const app = active();
     const next = clock + milliseconds;
     if (
       !Number.isSafeInteger(milliseconds) ||
@@ -105,7 +115,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
       throw Error("Use a nonnegative integer time increment and message count.");
     const routes: FixtureMatch[] = [];
     const scheduled = new Map(timers);
-    for (const definition of current.app.automations?.definitions ?? []) {
+    for (const definition of app.automations?.definitions ?? []) {
       for (const [index, trigger] of definition.triggers.entries()) {
         if (trigger.enabled === false || (trigger.type !== "timer" && trigger.type !== "cron"))
           continue;
@@ -128,7 +138,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
           for (const at of window.due)
             routes.push(
               ...routeFixture(
-                current.app,
+                app,
                 {
                   id: key + ":" + at,
                   type: "timer",
@@ -170,7 +180,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
         if (fire)
           routes.push(
             ...routeFixture(
-              current.app,
+              app,
               {
                 id: key + ":" + next,
                 type: "timer",
@@ -234,7 +244,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
           values[field.key] = previous;
         }
       }
-      state = { app, permissions, schemaVersion, values, references, active: false };
+      state = { app, permissions, schemaVersion, values, references };
       revision++;
       pairing++;
       timers.clear();
@@ -266,7 +276,8 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
         if (present) references[key] = "fixture";
         else delete references[key];
       }
-      state = { ...current, values: updated, references };
+      const active = current.active && bindRoutes(current.app, updated);
+      state = { ...current, values: updated, references, active };
       revision++;
       return status();
     },
@@ -275,17 +286,17 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
       const required = missing(current);
       if (required.length) throw Error("Finish setup for " + required.join(", "));
       if (current.active) return { ...status(), routes: [] as FixtureMatch[] };
-      current.active = true;
+      current.active = bindRoutes(current.app, current.values);
       try {
         const routes = advance(0, context);
         return { ...status(), routes };
       } catch (error) {
-        current.active = false;
+        current.active = undefined;
         throw error;
       }
     },
     dispatch(input: FixtureInput, stored?: Record<string, JsonValue>) {
-      return routeFixture(active().app, input, stored);
+      return routeFixture(active(), input, stored);
     },
     event(
       action: string,
@@ -293,7 +304,7 @@ export function createPluginFixture({ now = 0 }: { now?: number } = {}) {
       overrides?: Record<string, JsonValue>,
       stored?: Record<string, JsonValue>,
     ) {
-      const { app } = active();
+      const app = active();
       return routeFixture(app, eventInput(app, action, index, overrides), stored);
     },
     advance,

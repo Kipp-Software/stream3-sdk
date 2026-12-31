@@ -1,6 +1,6 @@
 {
   "name": "@stream3/plugin-tools",
-  "version": "0.0.1-beta3",
+  "version": "0.0.1-beta4",
   "description": "CLI and development tools for stream3 plugins. Scaffold projects, preview overlays, test actions in QuickJS and isolated Live, and build installable ZIPs.",
   "type": "module",
   "bin": {

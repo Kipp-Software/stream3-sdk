@@ -40,6 +40,48 @@ For branches, loops or independent controls, use `workflow` with `argumentSchema
 
 Both `call` and `enqueue` pass the original trigger through nested workflows. Live skips the child's trigger filters and entry conditions. Package builds and Studio reject calls to a `plugin.action` that cannot accept the caller's input, such as a manual workflow calling a chat-only handler. To reuse logic across different triggers, pass explicit arguments to a workflow.
 
+## Choose a production target
+
+Use one connection setting to let the installer choose **stream3 (built-in)** or a named OBS Studio connection in Apps. Bind the scene picker and operation permission to that same setting. For example, the following action switches to the selected scene when invoked.
+
+```ts
+import { definePlugin, setting } from "@stream3/plugin";
+
+const plugin = definePlugin({
+  id: "example.scenes",
+  name: "Scene switcher",
+  author: "Example",
+  version: "1.0.0",
+  settings: {
+    studio: setting.connection({ provider: "obs", label: "Production target", required: true }),
+    screen: setting.scene({ connection: "studio", label: "Scene", required: true }),
+  },
+});
+
+export default plugin.withActions({
+  show: plugin.action(
+    {
+      name: "Show scene",
+      settings: true,
+      permissions: [{ id: "obs.scene", connectionId: "$studio" }],
+    },
+    async (ctx) => {
+      await ctx.providers.obs.scene({ name: ctx.settings.screen }, ctx.settings.studio);
+    },
+  ),
+});
+```
+
+For inline permissions or options declared with `as const satisfies ActionOptions<typeof plugin>`, your editor suggests `native` and references to OBS connection settings such as `$studio`. You can also supply a named connection UUID. TypeScript checks literal setting references when you pass the options to `plugin.action`. Live validates the resolved target and the grant when the action runs.
+
+This permission allows any scene on the chosen target. To restrict a script to a single fixed name, add `inputs: { name: "Intro" }` to the permission and pass that exact name in the call.
+
+For workflow steps such as `obs`, `obs-read` and `obs-request`, set `connectionId` to an OBS connection setting so the installer can choose the target. For example, `{ type: "obs", connectionId: "$studio", operation: { type: "mute", name: "Mic", value: true } }` mutes Mic on the selected production. Omit the field to always target the built-in engine.
+
+For a scene picker use `{ type: "obs", operation: { type: "scene", name: "$screen" } }`. Omit `connectionId` because the scene setting supplies it. Give image capture a separate connection setting if the action should also work with external targets. Image capture always uses the built-in engine.
+
+To change an active target, deactivate its actions, update settings, then review and activate again. Selecting a target for a step leaves the [trigger source](integrations.md#choose-a-production-event-source) independent.
+
 ## Pin an acting account
 
 Grant `platform.actor-get` for provider and role. Inspect `ctx.providers.platform.actorGet` before `actorControl`. Bind required account and text settings in the write grant.

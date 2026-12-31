@@ -2,6 +2,7 @@
 import {
   eventSample,
   chatSample,
+  resolveCommunityBindings,
   routeFixture,
   type CompiledCommunityApp,
   type JsonValue,
@@ -107,7 +108,9 @@ export function triggeredFields(
   };
 }
 export function triggerSamples(app: CompiledCommunityApp) {
-  return (app.automations?.definitions ?? []).flatMap((definition) =>
+  const { automations } = app;
+  if (!automations) return [];
+  return automations.definitions.flatMap((definition) =>
     definition.triggers.flatMap<{
       action: string;
       trigger: number;
@@ -121,8 +124,17 @@ export function triggerSamples(app: CompiledCommunityApp) {
       const action = definition.id;
       const description = { action, trigger, source: item.source, event: item.event };
       try {
-        const input = eventInput(app, action, trigger);
-        const matches = routeFixture(app, input, {}, { action, trigger }).length === 1;
+        // Catalog examples have no installation. Model a portable OBS picker as
+        // native and keep unrelated steps and triggers out of the sample.
+        const target = item.obsConnectionId;
+        const selected = resolveCommunityBindings(
+          { ...definition, triggers: [item], steps: [] },
+          app.manifest.settings ?? [],
+          target?.startsWith("$") ? { [target.slice(1)]: "native" } : undefined,
+        );
+        const sample = { ...app, automations: { ...automations, definitions: [selected] } };
+        const input = eventInput(sample, action, 0);
+        const matches = routeFixture(sample, input).length === 1;
         return [
           {
             ...description,

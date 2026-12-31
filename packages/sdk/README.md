@@ -44,6 +44,7 @@ node --env-file=.env node_modules/@stream3/sdk/examples/run-action.mjs
 
 Check `client.system.capabilities()` first. Follow the [run](examples/run-action.mjs), [cancel](examples/cancel-run.mjs) and [typed operation](examples/operations.mjs) examples. Discover permitted IDs with `client.operations.list()` and schemas with `describe(id)`. Narrow dynamic IDs before calling `operationSubmission`. Read results only on completion.
 
+- [Choose the built-in engine or a named OBS Studio connection](docs/controls.md#choose-a-production-target)
 - [Edit actions, triggers and accounts](docs/controls.md)
 - [Query viewers and award points](docs/audience.md)
 - [Subscribe and resume](docs/events.md)

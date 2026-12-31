@@ -1820,67 +1820,50 @@ export type DeveloperEventPayloads = {
   "obs:obs.connected": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
   };
   "obs:obs.CurrentSceneTransitionDurationChanged": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     transitionDuration: number;
   };
   "obs:obs.disconnected": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
   };
   "obs:obs.InputMuteStateChanged": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     inputName: string;
-    inputUuid?: string | undefined;
+    inputUuid: string;
     inputMuted: boolean;
   };
   "obs:obs.media": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     name?: string | undefined;
     state?: string | undefined;
   };
   "obs:obs.protocol": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     protocol_event:
-      | "CanvasCreated"
-      | "CanvasRemoved"
-      | "CanvasNameChanged"
-      | "CurrentSceneCollectionChanging"
-      | "CurrentSceneCollectionChanged"
-      | "SceneCollectionListChanged"
-      | "CurrentProfileChanging"
-      | "CurrentProfileChanged"
-      | "ProfileListChanged"
       | "SourceFilterListReindexed"
       | "SourceFilterCreated"
       | "SourceFilterRemoved"
-      | "SourceFilterNameChanged"
       | "SourceFilterSettingsChanged"
       | "SourceFilterEnableStateChanged"
-      | "ExitStarted"
       | "InputCreated"
       | "InputRemoved"
       | "InputNameChanged"
@@ -1899,16 +1882,13 @@ export type DeveloperEventPayloads = {
       | "MediaInputActionTriggered"
       | "StreamStateChanged"
       | "RecordStateChanged"
-      | "RecordFileChanged"
       | "ReplayBufferStateChanged"
-      | "VirtualcamStateChanged"
       | "ReplayBufferSaved"
       | "SceneItemCreated"
       | "SceneItemRemoved"
       | "SceneItemListReindexed"
       | "SceneItemEnableStateChanged"
       | "SceneItemLockStateChanged"
-      | "SceneItemSelected"
       | "SceneItemTransformChanged"
       | "SceneCreated"
       | "SceneRemoved"
@@ -1922,17 +1902,14 @@ export type DeveloperEventPayloads = {
       | "SceneTransitionEnded"
       | "SceneTransitionVideoEnded"
       | "StudioModeStateChanged"
-      | "ScreenshotSaved"
-      | "VendorEvent"
-      | "CustomEvent";
+      | "ScreenshotSaved";
     protocol_data: { [key: string]: JsonValue };
   };
   "obs:obs.record": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     state?: string | undefined;
     active?: boolean | undefined;
     output_path?: string | null | undefined;
@@ -1940,9 +1917,8 @@ export type DeveloperEventPayloads = {
   "obs:obs.replay": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     state?: string | undefined;
     active?: boolean | undefined;
     output_path?: string | undefined;
@@ -1950,9 +1926,8 @@ export type DeveloperEventPayloads = {
   "obs:obs.scene": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     scene?: string | undefined;
     previous_scene?: string | null | undefined;
     scene_uuid?: string | undefined;
@@ -1961,51 +1936,34 @@ export type DeveloperEventPayloads = {
   "obs:obs.SceneItemEnableStateChanged": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     sceneName: string;
-    sceneUuid?: string | undefined;
+    sceneUuid: string;
     sceneItemId: number;
     sceneItemEnabled: boolean;
   };
   "obs:obs.SceneListChanged": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
-    scenes: Array<{
-      sceneIndex: number;
-      sceneName: string;
-      sceneUuid?: string | undefined;
-    }>;
+    engine_protocol_version?: string | undefined;
+    scenes: Array<{ sceneIndex: number; sceneName: string; sceneUuid: string }>;
   };
   "obs:obs.stream": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     state?: string | undefined;
     active?: boolean | undefined;
   };
   "obs:obs.StudioModeStateChanged": {
     obs_connection_id?: string | undefined;
     obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
     obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
+    engine_protocol_version?: string | undefined;
     studioModeEnabled: boolean;
-  };
-  "obs:obs.vendor": {
-    obs_connection_id?: string | undefined;
-    obs_connection_name?: string | undefined;
-    obs_host?: string | undefined;
-    obs_studio_version?: string | undefined;
-    obs_websocket_version?: string | undefined;
-    vendorName?: string | undefined;
-    eventType?: string | undefined;
   };
   "patreon:patreon.member.created": {
     connection_id: string;

@@ -1,6 +1,6 @@
 {
   "name": "@stream3/sdk",
-  "version": "0.0.1-beta3",
+  "version": "0.0.1-beta4",
   "description": "Node.js client for the stream3 Developer API. Run actions, manage variables, subscribe to events and connect companion apps.",
   "type": "module",
   "exports": {

@@ -17,7 +17,7 @@ Await calls serially. Mock exact inputs in order with `result` or synthetic `err
 Pass the plugin export, guest double and installation bindings.
 
 ```js
-const bindings = { studio: "primary" };
+const bindings = { studio: "native" };
 const result = await toGuestHandler(plugin, "show", bindings)(guest);
 const ctx = await toActionContext(plugin, "show", guest, bindings);
 ```
@@ -27,6 +27,8 @@ const ctx = await toActionContext(plugin, "show", guest, bindings);
 ## Use catalog event samples
 
 `stream3 samples my-plugin --strict` lists native samples and exits 1 on missing or unmatched events, including disabled triggers. Use `triggerSamples(app)` or `eventSample(trigger, overrides)` from tooling.
+
+Without an installation, `stream3 samples` and `triggerSamples(app)` use `native` for OBS pickers such as `$studio`. An explicit connection UUID stays fixed. For a guest test, set `"bindings":{"studio":"native"}` or supply a named OBS Studio UUID in `bindings.studio`.
 
 Set zero-based `trigger` for workflows, multiple triggers and chat. Single manual, timer, cron and `plugin.action` event triggers default to 0. Supply `stored` for conditions and `results` for previous outputs. Automatic routes exclude caller arguments and paired origins.
 
@@ -60,6 +62,8 @@ console.log(host.activate({ live: true }).routes);
 
 Reinstall resets pairing. Added permissions clear secret flags. Reactivate explicitly. Test `const grant = host.pair()` via `grant.invoke(action, args)` and `grant.revoke()`.
 
+For an OBS trigger bound to `$studio`, call `host.configure({ values: { studio: "native" } })` before activation or use a named OBS Studio UUID. Generated events use that target. Dispatching an event from another target skips the trigger.
+
 Inspect routes with `host.event(action, index, overrides)`, `host.dispatch(input)` or `host.advance(ms, { live, messages })`. Operations never execute. Activation checks immediate timers and matching cron once. Advances check at the new time. Catch-up scans ≤1 day and admits ≤16 matches per tick. Fixed timers fire after their interval once eligible, resetting interval and message count.
 
 ## Run a ZIP in isolated Studio and Live
@@ -83,7 +87,7 @@ Build the starter and save `scenario.json` outside the ZIP. See `LiveScenario` o
 
 `pnpm exec stream3 test-live dist/plugin.zip scenario.json` checks installed admission, queues, ordered steps and exact outputs. The disposable child approves initial permissions and activates selected actions. Run ≤100 serial cases, one admission each. Reports redact payloads. Use synthetic IDs and secret key names only. Verify real delivery, signatures, devices, files and playback separately.
 
-- Pin `accounts` to picker settings (positive decimal Twitch/Kick IDs, YouTube channel ID). Select offline OBS scenes from `connections`. Synthetic roles confer no authority.
+- Pin `accounts` to picker settings (positive decimal Twitch/Kick IDs, YouTube channel ID). Use `connections` to supply offline scenes per target. Use `native` for stream3 and a different UUID for each OBS Studio fixture. Bind the same ID in the setting and operation double. A resolved workflow step omits `connectionId` for native production. Synthetic roles confer no authority.
 - Seed ≤128 public variables, 64 collection entries (revision 1), 32 groups with 128 total memberships, quotes and platform-scoped points. Keys must be unique per scope. `observeEvents` adds ≤12 distinct passive listeners. Omit to test zero subscribers.
 - `now` fixes wall clocks. `advance` moves cooldowns and leases. Timeouts and delays remain real. `restart: true` reopens durable state before advance, settings, providers and doubles. Retained messages, rewards and doubles expire.
 

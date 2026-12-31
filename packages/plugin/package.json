@@ -1,6 +1,6 @@
 {
   "name": "@stream3/plugin",
-  "version": "0.0.1-beta3",
+  "version": "0.0.1-beta4",
   "description": "TypeScript SDK for building stream3 plugins with typed actions, event triggers, overlays, settings, JSON schemas and examples.",
   "type": "module",
   "exports": {

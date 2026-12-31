@@ -51,7 +51,7 @@ Match picker `id` or trigger `chat_id` against current messages. Check ≤32 IDs
 
 ### Confirm playback
 
-Bind `inputs: { tracks: "queue" }, playback: "tracks"` to an `automation-state` source. Publish and authorize one live OBS instance off air via **Apps → Show player codes**. Preview never qualifies. Reapprove after reload, lease loss or republication.
+Bind `inputs: { tracks: "queue" }, playback: "tracks"` to an `automation-state` source. Publish the overlay and add it to the built-in scene or an OBS Studio browser source via **Use in OBS**. Keep the stream3 background service running. Before going on air, choose **Apps → Live players → Show player codes** and approve the code displayed on the intended player. Preview never qualifies. Reapprove after reload, lease loss or republication.
 
 Only the approved player receives `state.playback`. Create a fresh media element per item. Capture the current ID to reject delayed callbacks.
 
@@ -67,7 +67,7 @@ media.onerror = () =>
 
 Dispose on completion, changed ID or lost directive. True means queued locally. Wait for the next directive. Errors require review or **Skip**. Receipts cannot trigger actions or settle rewards.
 
-For OBS capture pass a fresh queue ID as `presentation` to `core.app-image-open`. After fonts and images render, answer the visible directive within eight seconds via `stream3.playback({ status: "presented", playbackId, capture: playback.capture.id })`. Live checks data, session and publication. Verify the dedicated source’s capture locally before enabling uploads.
+For capture with the built-in engine, pass a fresh queue ID as `presentation` to `core.app-image-open`. After fonts and images render, answer the visible directive within eight seconds via `stream3.playback({ status: "presented", playbackId, capture: playback.capture.id })`. Live checks data, session and publication. Verify the dedicated source’s capture locally before enabling uploads.
 
 ## Timed presentations and watched images
 

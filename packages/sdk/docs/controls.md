@@ -51,6 +51,30 @@ Restart paging (≤40 rows) after viewer epoch changes. `platform.reward-viewer-
 
 Select last monitored (`page.latestMonitoredId`) or newest published (`page.latestPublishedId`) across monitored broadcasts. Check for null before `platform.youtube-broadcast-update`.
 
+## Choose a production target
+
+In **Developer API → Operation access**, check **Invoke obs-read.status** and choose a **Production target**. Select **stream3 (built-in)** for the local engine or a named connection configured in **Connections → OBS Studio**. The SDK always connects to the local Developer API. Live manages the connection to OBS Studio.
+
+Pass the exact granted `connectionId` as the third argument to `operationSubmission` for every `obs.*` and `obs-read.*` operation. Use `native` for the built-in engine. For OBS Studio use the connection UUID from `client.operations.list()`. If the connection is removed and added again, review the new ID and grant access again.
+
+This example uses the [configured client](../README.md#connect-and-list-actions) with a single status grant.
+
+```js
+import { operationSubmission } from "@stream3/sdk";
+
+const { operations } = await client.operations.list();
+const grants = operations.filter((rule) => rule.id === "obs-read.status");
+if (grants.length !== 1 || !grants[0].connectionId) {
+  throw new Error("Choose one status grant");
+}
+const target = grants[0].connectionId;
+const read = operationSubmission("obs-read.status", {}, target);
+const run = await client.operations.wait(await client.operations.invoke(read));
+if (run.status === "completed") console.log(target, run.result.streaming);
+```
+
+Grant `obs.stream-state` separately to start or stop streaming on that target. A completed request returns `{ acknowledged: true }`. Check `obs-read.status` for the target’s current output state and treat `streaming: null` as unknown. On `native`, this read describes the primary output. Independent destinations can be sending while it is idle. The [event grants](events.md#watch-integration-and-obs-connections) and the live status source for timers are independent of operation access.
+
 ## Resolve Studio controls by name
 
 `await client.studio.hotkeyId(modelId, "Wave")` requires list access and one match across all pages. Pin parents when resolving VTube Studio, Meld or Voicemod targets. Separately granted writes recheck identity. Pass board and sound IDs to `core.voicemod-play`. Submission cannot confirm playback.

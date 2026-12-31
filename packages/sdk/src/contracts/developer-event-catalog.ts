@@ -861,10 +861,6 @@ export const developerAutomationEventCatalog = {
     resource: "connection",
     identityField: "obs_connection_id",
   },
-  "obs:obs.vendor": {
-    resource: "connection",
-    identityField: "obs_connection_id",
-  },
   "patreon:patreon.member.created": {
     resource: "connection",
     identityField: "connection_id",

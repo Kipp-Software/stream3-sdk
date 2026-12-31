@@ -370,9 +370,9 @@ export function declaration(file: ts.SourceFile) {
             return { type: "event", source: read(first), event: read(second) };
           case "event": {
             const [name, options] = n.arguments.map(read) as Parameters<typeof event>;
-            if (name !== "obs:obs.protocol") return event(name);
-            if (!options) fail(n, "Select an OBS protocol event name");
-            return event(name, options);
+            if (name === "obs:obs.protocol" && !options)
+              fail(n, "Select an OBS protocol event name");
+            return options ? event(name, options) : event(name);
           }
         }
       }
